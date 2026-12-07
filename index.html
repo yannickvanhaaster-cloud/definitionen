@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'">
+<title>Definitionen</title>
+<meta name="description" content="Definitionen-Sammlung fürs Polizeistudium mit Lernmodus">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Definitionen">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
+<style>
+/*
+VOICE: ruhig, sachlich, wie ein gut geführtes Karteikasten-Register – nichts lenkt vom Wortlaut ab.
+IDEA: Register mit Ordnern (Fächer) und Karteikarten (Begriff vorne, Definition dahinter).
+PICTURE: die Liste selbst – große Begriffe, die sich aufklappen.
+COLOUR and TYPE: Weiß bzw. Anthrazit, Polizeiblau als einziger Akzent; Systemschrift (SF auf dem Mac).
+LAYOUT: Seitenleiste mit Ordnern links, Liste rechts; unter 760px Ordner als Leiste oben.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141619);--panel:light-dark(#f4f6f9,#1b1e22);--line:light-dark(#e2e6eb,#2b3036);
+--ink:light-dark(#13171c,#e8ebef);--mute:light-dark(#5d6570,#9aa3ad);
+--acc:light-dark(#1b4ea3,#86adff);--accw:light-dark(#e9f0fc,#1d2940);--onacc:light-dark(#fff,#0d1424);
+--ok:light-dark(#17724a,#62d29c);--okw:light-dark(#e6f4ec,#15291f);
+--warn:light-dark(#8f5200,#f2b552);--warnw:light-dark(#fdf3e2,#2e2412);
+--bad:light-dark(#b42318,#ff8f85);--badw:light-dark(#fdeceb,#331a19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;height:56px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--bg);-webkit-app-region:drag;app-region:drag}
+.app .top{padding-left:92px}
+.top>*{-webkit-app-region:no-drag;app-region:no-drag}
+.brand{font-weight:650;font-size:17px;white-space:nowrap;-webkit-app-region:drag;app-region:drag}
+.brand span{color:var(--acc)}
+.search{flex:1;max-width:520px;margin-inline:auto;position:relative}
+.search input{width:100%;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:0 12px 0 34px;font-size:15px}
+.search svg{position:absolute;left:11px;top:10px;width:16px;height:16px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-size:14.5px;font-weight:500;white-space:nowrap}
+@media (hover:hover){.btn:hover{background:var(--panel)}}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:transparent;background:none;color:var(--mute)}
+.btn.ghost:hover{color:var(--ink);background:var(--panel)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{min-height:30px;padding:0 10px;font-size:13.5px}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 56px)}
+.side{border-right:1px solid var(--line);background:var(--panel);padding:16px 10px;display:flex;flex-direction:column;gap:2px;position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);height:calc(100dvh - 56px);overflow-y:auto}
+.side h3{font-size:12.5px;font-weight:600;color:var(--mute);margin:6px 10px 6px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:8px;background:none;text-align:left;font-size:15px}
+@media (hover:hover){.nav:hover{background:light-dark(#e9edf2,#23272c)}}
+.nav.on{background:var(--accw);color:var(--acc);font-weight:600}
+.nav svg{width:18px;height:18px;flex:none;color:var(--mute)}
+.nav.on svg{color:var(--acc)}
+.nav .n{margin-left:auto;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.side hr{border:0;border-top:1px solid var(--line);margin:12px 8px}
+main{padding:clamp(20px,3vw,40px) clamp(16px,4vw,56px) 80px;max-width:980px;width:100%}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:22px}
+.head h1{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.head .sub{color:var(--mute);font-size:14.5px;margin-top:4px}
+.head .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.letter{font-size:13px;font-weight:650;color:var(--acc);margin:22px 0 4px;padding-left:2px}
+.def{border-bottom:1px solid var(--line)}
+.term{display:flex;align-items:baseline;gap:12px;width:100%;padding:14px 4px;border:0;background:none;text-align:left}
+.term b{font-size:clamp(19px,2vw,22px);font-weight:620;line-height:1.25}
+.term .norm{font-size:13px;color:var(--mute);white-space:nowrap}
+.term .chev{margin-left:auto;flex:none;width:18px;height:18px;color:var(--mute);transition:transform .18s}
+.def.open .chev{transform:rotate(90deg)}
+@media (hover:hover){.term:hover b{color:var(--acc)}}
+.snip{display:block;font-size:14px;color:var(--mute);margin:-8px 4px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.body{padding:0 4px 20px}
+.dtext{font-size:17px;line-height:1.6;white-space:pre-wrap;border-left:3px solid var(--acc);padding:2px 0 2px 16px;margin:0}
+.box{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14.5px;white-space:pre-wrap}
+.box.erg{background:var(--panel)}
+.box.hin{background:var(--warnw);color:var(--warn)}
+.box.cl{background:var(--accw)}
+.box small{display:block;font-weight:600;font-size:12.5px;margin-bottom:4px;color:var(--mute)}
+.box.hin small{color:inherit}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:14px;font-size:13px;color:var(--mute)}
+.meta .acts{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--panel);color:var(--mute)}
+.tag.ok{background:var(--okw);color:var(--ok)}.tag.warn{background:var(--warnw);color:var(--warn)}.tag.bad{background:var(--badw);color:var(--bad)}
+mark{background:light-dark(#fff0b3,#5a4a12);color:inherit;border-radius:3px;padding:0 1px}
+.pwscreen{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+.pwbox{width:min(440px,100%)}
+.pwbox h1{font-size:28px;margin:0 0 8px}
+.pwbox p{color:var(--mute);margin:0 0 18px}
+.pwbox input{width:100%;box-sizing:border-box;font-size:20px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);margin-bottom:8px}
+.pwerr{color:#c0392b;min-height:24px;font-size:15px;margin-bottom:8px}
+.pwbox .row{display:flex;gap:10px}
+.empty{padding:48px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.grp{font-size:15px;font-weight:650;margin:28px 0 2px;color:var(--mute)}
+/* Lernen */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.fcard{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.fcard h2{margin:0;font-size:19px}
+.fcard .nums{font-size:14px;color:var(--mute)}
+.fcard .nums b{color:var(--ink);font-variant-numeric:tabular-nums}
+.boxes{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--panel)}
+.boxes i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mute);margin:-2px 0 16px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.fcard .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.quiz{max-width:720px}
+.bar{height:5px;border-radius:99px;background:var(--panel);overflow:hidden;margin:6px 0 22px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qcard{border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,34px)}
+.qcard .lbl{font-size:13px;color:var(--mute);margin-bottom:6px}
+.qcard .q{font-size:clamp(26px,3vw,34px);font-weight:650;line-height:1.15;margin:0 0 4px;text-wrap:balance}
+.qcard textarea{width:100%;min-height:110px;margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel);font-size:16px;resize:vertical}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.rate .btn{justify-content:center;min-height:46px}
+.rate .no{color:var(--bad)}.rate .mid{color:var(--warn)}.rate .yes{color:var(--ok)}
+.kbd{font-size:12px;color:var(--mute);margin-top:10px}
+/* Import */
+.drop{display:block;cursor:pointer;border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--mute);transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--acc);background:var(--accw)}
+.drop b{color:var(--ink)}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;justify-content:center}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+.field label{font-size:13.5px;font-weight:600;color:var(--mute)}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:9px 11px;font-size:16px}
+.field textarea{min-height:90px;resize:vertical}
+.irow{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:16px 0;border-bottom:1px solid var(--line)}
+.irow input[type=checkbox]{width:20px;height:20px;margin-top:4px}
+.irow .it{font-size:18px;font-weight:620}
+.irow .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 8px}
+.irow select{border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:4px 8px;font-size:14px}
+.status{margin-top:14px;font-size:14.5px;color:var(--mute);white-space:pre-wrap}
+.note{font-size:13.5px;color:var(--mute);margin-top:10px}
+/* Dialog */
+.scrim{position:fixed;inset:0;z-index:20;background:rgb(10 14 20 / .45);display:none;align-items:flex-start;justify-content:center;padding:6vh 14px;overflow:auto}
+.scrim.on{display:flex}
+.dlg{background:var(--bg);border-radius:16px;width:min(640px,100%);padding:24px;box-shadow:0 20px 60px rgb(0 0 0 / .25)}
+.dlg h2{margin:0 0 4px;font-size:22px}
+.dlg .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14.5px;transition:.2s;z-index:30;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (pointer:coarse){.btn{min-height:44px}.btn.sm{min-height:40px;padding:0 12px}.nav{min-height:46px}.term{padding:16px 4px}.search input{height:40px}.irow input[type=checkbox]{width:24px;height:24px}.kbd{display:none}}
+body{-webkit-tap-highlight-color:transparent}
+body.hasbanner main{padding-bottom:160px}
+.ibanner{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;width:min(560px,calc(100% - 24px));background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 10px 30px rgb(0 0 0 / .25);font-size:15px}
+.ibanner b{display:block;margin-bottom:2px}
+.ibanner button{margin-left:auto;flex:none;background:none;border:0;color:inherit;font-size:22px;line-height:1;min-width:36px;min-height:36px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:760px){
+.shell{grid-template-columns:minmax(0,1fr)}
+.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;gap:4px;position:sticky;top:56px;z-index:4;height:auto}
+.side h3,.side hr{display:none}
+.nav{width:auto;flex:none;padding:0 12px}
+.nav .n{margin-left:4px}
+.brand{display:none}
+.top{gap:8px;padding:0 10px}
+.rate{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Definitionen<span>.</span></div>
+  <div class="search">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+    <input id="q" type="search" placeholder="Definition suchen …  (⌘F)" autocomplete="off" aria-label="Definitionen durchsuchen">
+  </div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Fächer"></nav>
+  <main id="main"><div class="empty"><b>Lade Definitionen …</b>Einen Moment.</div></main>
+</div>
+<div class="scrim" id="scrim"><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const FAECHER=[["eingriffsrecht","Eingriffsrecht"],["strafrecht","Strafrecht"],["kriminalistik","Kriminalistik"],["einsatzlehre","Einsatzlehre"],["verkehrsrecht","Verkehrsrecht"],["staatsrecht","Staatsrecht"]];
+const FNAME=Object.fromEntries(FAECHER);
+const INTERVAL=[0,1,3,7,14,30]; // Tage bis zur nächsten Abfrage je Stufe 1–5
+const BOXCOL=["var(--line)","#d9534f","#e8a23a","#d8c13c","#6cbf73","#2e8b57"];
+const $=s=>document.querySelector(s);
+const TOUCH=matchMedia("(pointer:coarse)").matches;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IC={
+ folder:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 5.5a1.5 1.5 0 0 1 1.5-1.5h3.6l1.8 2h6.6a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 16 16H4a1.5 1.5 0 0 1-1.5-1.5z"/></svg>',
+ learn:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="14" height="11" rx="2"/><path d="M7 8h6M7 11h4"/></svg>',
+ imp:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 3v9m-4-4 4 4 4-4M4 14v2h12v-2"/></svg>',
+ plus:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 4v12M4 10h12"/></svg>',
+ chev:'<svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 5 5 5-5 5"/></svg>'
+};
+const API=null; // Web-Version: Daten liegen im Browser (localStorage)
+const S={defs:new Map(),prog:{},open:new Set(),loaded:false,learn:null,imp:null};
+
+/* ---------- Speicher (lokal im Browser) ---------- */
+const LS="definitionen-daten";
+S.del=new Set();S.seedVersion=0;
+async function fetchSeed(){try{const r=await fetch("seed.json?online="+Date.now(),{cache:"no-store",redirect:"manual",credentials:"same-origin"});
+ if(r.type==="opaqueredirect"||r.status===401||r.status===403){S.loginNeeded=true;return null}
+ if(!r.ok)return null;return await r.json()}catch{return null}}
+async function loadData(){
+ let d=null;try{d=JSON.parse(localStorage.getItem(LS)||"null")}catch{}
+ if(!d)d={defs:{},lernstand:{},geloescht:[],seedVersion:0};
+ S.defs=new Map(Object.entries(d.defs||{}).map(([id,v])=>[id,{...v,id}]));
+ S.prog=d.lernstand||{};S.del=new Set(d.geloescht||[]);S.seedVersion=d.seedVersion||0;
+ const raw=await fetchSeed();let seed=raw;
+ if(raw&&raw.verschluesselt){seed=null;
+  if((raw.version||1)>S.seedVersion){seed=await decryptSeed(raw);if(!seed)S.pwNeeded=raw}}
+ if(seed)mergeSeed(seed);
+ S.loaded=true;saveNow();
+ if(S.pwNeeded)showPwScreen(S.pwNeeded);
+ else if(S.loginNeeded)showLoginBanner();
+ else if(!raw&&!S.defs.size)toast("Keine Internetverbindung – die Definitionen werden beim nächsten Start mit Internet geladen.");
+ try{navigator.storage?.persist?.()}catch{}
+}
+function mergeSeed(seed){let added=0,updated=0;
+ if(!(seed&&seed.defs&&(seed.version||1)>S.seedVersion))return;
+ const first=S.seedVersion===0;
+ for(const[id,v]of Object.entries(seed.defs)){
+  if(S.del.has(id))continue;const cur=S.defs.get(id);
+  if(!cur){S.defs.set(id,{...v,id});added++}
+  else if(!cur.bearbeitet&&(v.geaendert||0)>(cur.geaendert||0)){S.defs.set(id,{...v,id});updated++}
+ }
+ S.seedVersion=seed.version||1;
+ if(!first&&(added||updated))setTimeout(()=>toast(`Neue Inhalte: ${added} neue und ${updated} aktualisierte Definitionen.`),700);
+}
+/* ---------- Passwort (Definitionen liegen verschlüsselt auf dem Server) ---------- */
+const KS="definitionen-schluessel";
+const b64d=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const b64e=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+async function tryDecrypt(raw,keyBytes){
+ const key=await crypto.subtle.importKey("raw",keyBytes,"AES-GCM",false,["decrypt"]);
+ const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(raw.iv)},key,b64d(raw.daten));
+ return JSON.parse(new TextDecoder().decode(pt));
+}
+async function decryptSeed(raw){
+ let k=null;try{k=JSON.parse(localStorage.getItem(KS)||"null")}catch{}
+ if(!k||k.salt!==raw.salt)return null;
+ try{return await tryDecrypt(raw,b64d(k.key))}catch{return null}
+}
+async function unlockWith(raw,pw){
+ const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw.trim().toLowerCase()),"PBKDF2",false,["deriveBits"]);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b64d(raw.salt),iterations:raw.iter||600000},base,256);
+ const seed=await tryDecrypt(raw,new Uint8Array(bits));
+ try{localStorage.setItem(KS,JSON.stringify({salt:raw.salt,key:b64e(bits)}))}catch{}
+ return seed;
+}
+function showPwScreen(raw){
+ const has=S.defs.size>0;
+ const w=document.createElement("div");w.className="pwscreen";
+ w.innerHTML=`<form class="pwbox"><h1>${has?"Neues Passwort nötig":"Passwort eingeben"}</h1>
+ <p>${has?"Für neue Definitionen wird das aktuelle Passwort gebraucht. Deine bisherigen Definitionen bleiben erhalten.":"Die Definitionen sind geschützt. Das Passwort bekommst du von dem, der dir den Link geschickt hat. Du musst es nur einmal eingeben."}</p>
+ <input type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Passwort" aria-label="Passwort">
+ <div class="pwerr" role="alert"></div>
+ <div class="row"><button class="btn pri" type="submit">Entsperren</button>${has?'<button class="btn" type="button" data-later>Später</button>':""}</div></form>`;
+ const f=w.querySelector("form"),inp=w.querySelector("input"),err=w.querySelector(".pwerr"),btn=w.querySelector("[type=submit]");
+ w.querySelector("[data-later]")?.addEventListener("click",()=>w.remove());
+ f.onsubmit=async e=>{e.preventDefault();if(!inp.value.trim())return;
+  btn.disabled=true;btn.textContent="Prüfe …";err.textContent="";
+  try{const seed=await unlockWith(raw,inp.value);mergeSeed(seed);S.pwNeeded=null;saveNow();render();w.remove();toast(`${S.defs.size} Definitionen geladen`)}
+  catch{err.textContent="Falsches Passwort. Bitte genau so eingeben, wie du es bekommen hast.";btn.disabled=false;btn.textContent="Entsperren";inp.select()}};
+ document.body.appendChild(w);
+}
+function serialize(){const defs={};for(const[id,v]of S.defs){const{id:_,...rest}=v;defs[id]=rest}return JSON.stringify({version:1,gespeichert:new Date().toISOString(),seedVersion:S.seedVersion,geloescht:[...S.del],defs,lernstand:S.prog},null,1)}
+let saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250)}
+function saveNow(){clearTimeout(saveT);saveT=null;try{localStorage.setItem(LS,serialize())}catch(e){toast("Speichern fehlgeschlagen: "+(e.message||e))}}
+window.addEventListener("pagehide",()=>{if(saveT)saveNow()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&saveT)saveNow()});
+
+/* ---------- Hilfen ---------- */
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),3200)}
+function norm(s){return String(s||"").toLowerCase().replace(/[„“"”•\-–]/g," ").replace(/\s+/g," ").trim()}
+function sorted(list){return list.sort((a,b)=>a.begriff.localeCompare(b.begriff,"de",{sensitivity:"base"}))}
+function inFach(f){return sorted([...S.defs.values()].filter(d=>d.fach===f))}
+function hl(text,q){const s=String(text||"");if(!q)return esc(s);const re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");return s.split(re).map((p,i)=>i%2?"<mark>"+esc(p)+"</mark>":esc(p)).join("")}
+function today(){const d=new Date();d.setHours(0,0,0,0);return d.getTime()}
+function isDue(id){const p=S.prog[id];return !p||!p.d||p.d<=Date.now()}
+function slug(s){return norm(s).replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48)||"def"}
+function newId(b){return slug(b)+"-"+Math.random().toString(36).slice(2,6)}
+
+/* ---------- Navigation ---------- */
+function route(){return decodeURIComponent(location.hash.slice(1))||"verkehrsrecht"}
+function go(h){if(location.hash.slice(1)===h)render();else location.hash=h}
+window.addEventListener("hashchange",()=>{S.learn=null;render()});
+
+function renderSide(){
+ const r=route();const q=$("#q").value.trim();
+ let h='<h3>Fächer</h3>';
+ for(const[k,n]of FAECHER)h+=`<button class="nav ${!q&&r===k?"on":""}" data-go="${k}">${IC.folder}<span>${n}</span><span class="n">${inFach(k).length}</span></button>`;
+ h+='<hr><h3>Arbeiten</h3>';
+ h+=`<button class="nav ${!q&&r.startsWith("lernen")?"on":""}" data-go="lernen">${IC.learn}<span>Lernmodus</span></button>`;
+ h+=`<button class="nav ${!q&&r==="daten"?"on":""}" data-go="daten">${IC.imp}<span>Import &amp; Sicherung</span></button>`;
+ h+=`<button class="nav" data-new="${FNAME[r]?r:"verkehrsrecht"}">${IC.plus}<span>Neue Definition</span></button>`;
+ $("#side").innerHTML=h;
+}
+function render(){
+ renderSide();if(!S.loaded)return;
+ const q=$("#q").value.trim(),r=route(),m=$("#main");
+ if(q)return renderSearch(m,q);
+ if(r==="daten")return renderData(m);
+ if(r.startsWith("lernen"))return renderLearn(m,r.slice(7));
+ if(FNAME[r])return renderFach(m,r);
+ go("verkehrsrecht");
+}
+
+/* ---------- Liste ---------- */
+function defHTML(d,q){
+ const open=S.open.has(d.id);let snip="",b="";
+ if(q&&!norm(d.begriff).includes(norm(q))){const src=[d.definition,d.ergaenzungen,d.norm].join(" ");const i=src.toLowerCase().indexOf(q.toLowerCase());if(i>=0)snip=`<span class="snip">…${hl(src.slice(Math.max(0,i-50),i+90),q)}…</span>`}
+ if(open){
+  b=`<div class="body"><p class="dtext">${hl(d.definition,q)}</p>`;
+  if(d.hinweis)b+=`<div class="box hin"><small>Hinweis</small>${esc(d.hinweis)}</div>`;
+  if(d.ergaenzungen)b+=`<div class="box erg"><small>Ergänzungen</small>${hl(d.ergaenzungen,q)}</div>`;
+  b+=`<div class="meta">${q?`<span class="tag">${esc(FNAME[d.fach]||d.fach)}</span>`:""}${d.quelle?`<span>Quelle: ${esc(d.quelle)}</span>`:""}<span class="tag">${esc(d.herkunft||"Unterlagen")}</span><span class="acts"><button class="btn ghost sm" data-copy="${esc(d.id)}">Kopieren</button><button class="btn ghost sm" data-edit="${esc(d.id)}">Bearbeiten</button><button class="btn ghost sm" data-del="${esc(d.id)}">Löschen</button></span></div></div>`;
+ }
+ return `<article class="def ${open?"open":""}"><button class="term" data-tog="${esc(d.id)}" aria-expanded="${open}"><b>${hl(d.begriff,q)}</b>${d.norm?`<span class="norm">${esc(d.norm)}</span>`:""}${IC.chev}</button>${open?"":snip}${b}</article>`;
+}
+function renderFach(m,f){
+ const list=inFach(f);
+ let h=`<div class="head"><div><h1>${esc(FNAME[f])}</h1><div class="sub">${list.length} ${list.length===1?"Definition":"Definitionen"}</div></div><div class="acts">`;
+ if(list.length)h+=`<button class="btn" data-all="${f}">${list.every(d=>S.open.has(d.id))?"Alle zuklappen":"Alle aufklappen"}</button><button class="btn" data-go="lernen-${f}">Lernen</button>`;
+ h+=`<button class="btn pri" data-new="${f}">+ Definition</button></div></div>`;
+ if(!list.length)h+=`<div class="empty"><b>Noch keine Definitionen in ${esc(FNAME[f])}</b>Lege eine Definition an oder importiere eine Datei.<div style="margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn pri" data-new="${f}">Definition anlegen</button><button class="btn" data-go="daten">Datei importieren</button></div></div>`;
+ let last="";for(const d of list){const L=d.begriff.charAt(0).toUpperCase().normalize("NFD").charAt(0);if(L!==last){h+=`<div class="letter">${esc(L)}</div>`;last=L}h+=defHTML(d)}
+ m.innerHTML=h;
+}
+function renderSearch(m,q){
+ const n=norm(q);
+ const hits=sorted([...S.defs.values()].filter(d=>norm([d.begriff,d.definition,d.norm,d.ergaenzungen].join(" ")).includes(n)));
+ hits.sort((a,b)=>(norm(b.begriff).includes(n)?1:0)-(norm(a.begriff).includes(n)?1:0));
+ let h=`<div class="head"><div><h1>Suche</h1><div class="sub">${hits.length} Treffer für „${esc(q)}“</div></div><div class="acts"><button class="btn" data-clear="1">Suche schließen</button></div></div>`;
+ if(!hits.length)h+=`<div class="empty"><b>Nichts gefunden</b>Durchsucht werden Begriff, Definition, Norm und Ergänzungen in allen Fächern.</div>`;
+ for(const[k,nm]of FAECHER){const g=hits.filter(d=>d.fach===k);if(!g.length)continue;h+=`<div class="grp">${esc(nm)} · ${g.length}</div>`;for(const d of g)h+=defHTML(d,q)}
+ m.innerHTML=h;
+}
+
+/* ---------- Bearbeiten ---------- */
+function dialog(html){$("#dlg").innerHTML=html;$("#scrim").classList.add("on");setTimeout(()=>$("#dlg").querySelector("input,textarea,button")?.focus(),30)}
+function closeDialog(){$("#scrim").classList.remove("on");$("#dlg").innerHTML=""}
+function editDialog(id,fach){
+ const d=id?S.defs.get(id):{fach:FNAME[fach]?fach:"verkehrsrecht",begriff:"",definition:"",norm:"",ergaenzungen:"",quelle:"",hinweis:""};
+ dialog(`<h2>${id?"Definition bearbeiten":"Neue Definition"}</h2><form id="ef">
+ <div class="field"><label for="e-f">Fach</label><select id="e-f">${FAECHER.map(([k,n])=>`<option value="${k}" ${k===d.fach?"selected":""}>${n}</option>`).join("")}</select></div>
+ <div class="field"><label for="e-b">Begriff</label><input id="e-b" required value="${esc(d.begriff)}"></div>
+ <div class="field"><label for="e-d">Definition (Wortlaut)</label><textarea id="e-d" required style="min-height:130px">${esc(d.definition)}</textarea></div>
+ <div class="field"><label for="e-n">Norm (optional)</label><input id="e-n" value="${esc(d.norm)}" placeholder="z. B. § 1 Abs. 2 StVO"></div>
+ <div class="field"><label for="e-e">Ergänzungen (optional)</label><textarea id="e-e">${esc(d.ergaenzungen)}</textarea></div>
+ <div class="field"><label for="e-q">Quelle (optional)</label><input id="e-q" value="${esc(d.quelle)}" placeholder="z. B. Skript Verkehrsrecht, S. 12"></div>
+ ${d.hinweis?`<div class="field"><label><input type="checkbox" id="e-h"> Hinweis entfernen („${esc(d.hinweis.slice(0,70))}…“)</label></div>`:""}
+ <div class="acts"><button type="button" class="btn" data-close="1">Abbrechen</button><button class="btn pri">Speichern</button></div></form>`);
+ $("#ef").onsubmit=e=>{e.preventDefault();
+  const data={fach:$("#e-f").value,begriff:$("#e-b").value.trim(),definition:$("#e-d").value.trim(),norm:$("#e-n").value.trim(),ergaenzungen:$("#e-e").value.trim(),quelle:$("#e-q").value.trim(),hinweis:(d.hinweis&&!$("#e-h")?.checked)?d.hinweis:"",herkunft:id?(d.herkunft||"Unterlagen"):"Manuell",erstellt:d.erstellt||Date.now(),geaendert:Date.now(),bearbeitet:true};
+  if(!data.begriff||!data.definition)return;
+  const nid=id||newId(data.begriff);S.defs.set(nid,{...data,id:nid});S.open.add(nid);save();closeDialog();toast("Gespeichert");
+  if(!id&&route()!==data.fach)go(data.fach);else render();
+ };
+}
+function delDialog(id){const d=S.defs.get(id);dialog(`<h2>„${esc(d.begriff)}“ löschen?</h2><p style="color:var(--mute)">Die Definition wird aus ${esc(FNAME[d.fach])} entfernt.</p><div class="acts"><button class="btn" data-close="1">Abbrechen</button><button class="btn pri" id="dok" style="background:var(--bad);border-color:var(--bad)">Löschen</button></div>`);
+ $("#dok").onclick=()=>{const keep={...d};S.defs.delete(id);S.del.add(id);save();closeDialog();render();undoToast(keep)}}
+function undoToast(d){const el=$("#toast");el.innerHTML=`„${esc(d.begriff)}“ gelöscht · <a href="#" id="undo" style="color:inherit;font-weight:600">Rückgängig</a>`;el.style.pointerEvents="auto";el.classList.add("on");clearTimeout(toast.t);
+ toast.t=setTimeout(()=>{el.classList.remove("on");el.style.pointerEvents="none"},6000);
+ $("#undo").onclick=e=>{e.preventDefault();S.defs.set(d.id,d);S.del.delete(d.id);save();render();el.classList.remove("on");el.style.pointerEvents="none"}}
+
+/* ---------- Lernmodus ---------- */
+function boxOf(id){return S.prog[id]?.b||0}
+function boxesHTML(list){const c=[0,0,0,0,0,0];list.forEach(d=>c[boxOf(d.id)]++);return `<div class="boxes" title="Lernstand">${c.map((n,i)=>n?`<i style="width:${n/list.length*100}%;background:${BOXCOL[i]}"></i>`:"").join("")}</div>`}
+function renderLearn(m,f){
+ if(f&&FNAME[f]){if(!S.learn||S.learn.fach!==f)startLearn(f,"due");return renderQuiz(m)}
+ let h=`<div class="head"><div><h1>Lernmodus</h1><div class="sub">Systematische Abfrage nach Karteikasten-Prinzip: Gewusstes kommt seltener, Vergessenes sofort wieder.</div></div></div>`;
+ h+=`<div class="legend"><span><i style="background:${BOXCOL[0]}"></i>neu</span>${[1,2,3,4,5].map(i=>`<span><i style="background:${BOXCOL[i]}"></i>Stufe ${i}</span>`).join("")}</div><div class="cards">`;
+ for(const[k,n]of FAECHER){const list=inFach(k);const due=list.filter(d=>isDue(d.id)).length;
+  h+=`<div class="fcard"><h2>${n}</h2><div class="nums"><b>${list.length}</b> Definitionen · <b>${due}</b> fällig</div>${list.length?boxesHTML(list):""}<div class="row">${list.length?`<button class="btn pri sm" data-learn="${k}" data-mode="due" ${due?"":"disabled"}>Fällige lernen</button><button class="btn sm" data-learn="${k}" data-mode="all">Alle durchgehen</button>`:`<span class="note" style="margin:0">Noch leer</span>`}</div></div>`}
+ m.innerHTML=h+`</div>`;
+}
+function startLearn(f,mode){
+ let list=inFach(f);if(mode==="due")list=list.filter(d=>isDue(d.id));
+ list.sort((a,b)=>boxOf(a.id)-boxOf(b.id)||(Math.random()-.5));
+ S.learn={fach:f,mode,queue:list.map(d=>d.id),i:0,shown:false,answer:"",res:{yes:0,mid:0,no:0},again:new Set()};
+ if(location.hash.slice(1)!=="lernen-"+f)history.replaceState(null,"","#lernen-"+f);
+}
+function renderQuiz(m){
+ const L=S.learn;const total=L.queue.length;
+ let h=`<div class="quiz"><div class="head"><div><h1>${esc(FNAME[L.fach])}</h1><div class="sub">${L.mode==="due"?"Fällige Definitionen":"Alle Definitionen"}</div></div><div class="acts"><button class="btn" data-go="lernen">Beenden</button></div></div>`;
+ if(!total){m.innerHTML=h+`<div class="empty"><b>Nichts fällig</b>Alle Definitionen in diesem Fach sind auf dem aktuellen Stand.<div style="margin-top:14px"><button class="btn pri" data-learn="${L.fach}" data-mode="all">Trotzdem alle durchgehen</button></div></div></div>`;return}
+ if(L.i>=total){const r=L.res;m.innerHTML=h+`<div class="qcard"><div class="lbl">Runde beendet</div><p class="q">${r.yes} gewusst · ${r.mid} teilweise · ${r.no} nicht gewusst</p><p class="note">Nicht Gewusstes wird beim nächsten Mal wieder als fällig angezeigt.</p><div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn pri" data-learn="${L.fach}" data-mode="due">Fällige erneut</button><button class="btn" data-go="lernen">Zur Übersicht</button></div></div></div>`;return}
+ const d=S.defs.get(L.queue[L.i]);if(!d){L.i++;return renderQuiz(m)}
+ h+=`<div class="sub">${L.i+1} von ${total} · Stufe ${boxOf(d.id)||"neu"}</div><div class="bar"><i style="width:${L.i/total*100}%"></i></div>`;
+ h+=`<div class="qcard"><div class="lbl">Definiere:</div><p class="q">${esc(d.begriff)}</p>${d.norm?`<div class="note" style="margin:0">${esc(d.norm)}</div>`:""}`;
+ h+=`<textarea id="ans" placeholder="Deine Definition (optional) – oder im Kopf aufsagen" ${L.shown?"readonly":""}>${esc(L.answer)}</textarea>`;
+ if(!L.shown)h+=`<div style="margin-top:14px"><button class="btn pri" id="reveal">Aufdecken</button></div><div class="kbd">⌘ + Enter deckt auf · danach 1 / 2 / 3 zum Bewerten</div>`;
+ else{
+  h+=`<div style="margin-top:18px"><div class="lbl">Definition laut Unterlagen</div><p class="dtext">${esc(d.definition)}</p>${d.ergaenzungen?`<div class="box erg"><small>Ergänzungen</small>${esc(d.ergaenzungen)}</div>`:""}</div>`;
+  h+=`<div class="rate"><button class="btn no" data-rate="no">Nicht gewusst <span class="kbd" style="margin:0">1</span></button><button class="btn mid" data-rate="mid">Teilweise <span class="kbd" style="margin:0">2</span></button><button class="btn yes" data-rate="yes">Gewusst <span class="kbd" style="margin:0">3</span></button></div>`;
+ }
+ m.innerHTML=h+`</div></div>`;
+ const a=$("#ans");if(a){a.oninput=()=>{L.answer=a.value};if(!L.shown&&!TOUCH)a.focus()}
+ const rv=$("#reveal");if(rv)rv.onclick=()=>{L.shown=true;renderQuiz(m);document.activeElement?.blur()};
+}
+function rate(kind){
+ const L=S.learn;const id=L.queue[L.i];const p={...(S.prog[id]||{b:0})};
+ if(kind==="yes"){p.b=Math.min(5,(p.b||0)+1);p.d=today()+INTERVAL[p.b]*864e5}
+ else if(kind==="mid"){p.b=Math.max(1,p.b||1);p.d=today()+864e5}
+ else{p.b=1;p.d=0;if(!L.again.has(id)){L.again.add(id);L.queue.push(id)}}
+ p.t=Date.now();S.prog[id]=p;L.res[kind]++;L.i++;L.shown=false;L.answer="";
+ save();renderQuiz($("#main"));
+}
+
+/* ---------- Import & Sicherung ---------- */
+async function download(content,name){
+ const type=name.endsWith(".json")?"application/json":"text/markdown";
+ if(TOUCH&&navigator.canShare){try{const f=new File([content],name,{type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:type+";charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function stamp(){return new Date().toISOString().slice(0,10)}
+async function exportJSON(){saveNow();const c=serialize();const n=`Definitionen-Sicherung-${stamp()}.json`;if(API){const p=await API.exportFile(c,n);if(p)toast("Gesichert: "+p)}else download(c,n)}
+async function exportMD(){
+ let md=`# Definitionen\n\nStand: ${new Date().toLocaleDateString("de-DE")}\n`;
+ for(const[k,n]of FAECHER){const l=inFach(k);if(!l.length)continue;md+=`\n## ${n}\n`;for(const d of l){md+=`\n### ${d.begriff}${d.norm?` (${d.norm})`:""}\n\n${d.definition}\n`;if(d.ergaenzungen)md+=`\n*Ergänzungen:* ${d.ergaenzungen}\n`}}
+ const nm=`Definitionen-${stamp()}.md`;if(API){const p=await API.exportFile(md,nm);if(p)toast("Exportiert: "+p)}else download(md,nm);
+}
+function parseImport(raw){
+ const d=JSON.parse(raw);let list=[];
+ if(Array.isArray(d))list=d;else if(Array.isArray(d.definitionen))list=d.definitionen;else if(d.defs)list=Object.entries(d.defs).map(([id,v])=>({id,...v}));
+ const known=new Map([...S.defs.values()].map(x=>[x.fach+"|"+norm(x.begriff),x]));
+ const items=[];
+ for(const x of list){if(!x||!x.begriff||!x.definition)continue;
+  const fach=FNAME[x.fach]?x.fach:(FAECHER.find(([,n])=>n.toLowerCase()===String(x.fach||"").toLowerCase())||[])[0];
+  if(!fach)continue;
+  const ex=known.get(fach+"|"+norm(x.begriff));const same=ex&&ex.definition===String(x.definition).trim();
+  items.push({id:x.id,fach,begriff:String(x.begriff).trim(),definition:String(x.definition).trim(),norm:String(x.norm||"").trim(),ergaenzungen:String(x.ergaenzungen||"").trim(),quelle:String(x.quelle||"").trim(),hinweis:String(x.hinweis||"").trim(),herkunft:x.herkunft||"Import",status:same?"gleich":ex?"anders":"neu",exId:ex?.id,sel:!ex});
+ }
+ return {items,prog:d.lernstand||null};
+}
+async function pickImport(){
+ let raw=null;
+ if(API)raw=await API.importFile();else raw=await new Promise(ok=>{const i=document.createElement("input");i.type="file";i.accept=".json,application/json";i.style.display="none";document.body.appendChild(i);i.onchange=()=>{const f=i.files[0];i.remove();f?f.text().then(ok):ok(null)};i.click()});
+ if(!raw)return;
+ try{S.imp=parseImport(raw);if(!S.imp.items.length)toast("Keine gültigen Definitionen in der Datei gefunden.")}catch(e){toast("Datei konnte nicht gelesen werden: "+e.message);return}
+ go("daten");
+}
+function renderData(m){
+ let h=`<div class="head"><div><h1>Import &amp; Sicherung</h1><div class="sub">${S.defs.size} Definitionen gespeichert – nur auf diesem Gerät. Änderungen und Lernstand werden nicht mit anderen Geräten abgeglichen.</div></div></div>`;
+ h+=`<div class="cards">
+ <div class="fcard"><h2>Sicherung exportieren</h2><div class="nums">Alle Definitionen und dein Lernstand als Datei (.json). Auf dem iPad: im Teilen-Menü „In Dateien sichern“ wählen. Mach das regelmäßig – wird die App gelöscht, sind die Daten weg.</div><div class="row"><button class="btn pri sm" data-act="export">Sicherung speichern …</button></div></div>
+ <div class="fcard"><h2>Datei importieren</h2><div class="nums">Eine Sicherung oder eine Definitionen-Datei (.json), z. B. eine, die Claude dir im Chat erstellt hat.</div><div class="row"><button class="btn pri sm" data-act="import">Datei wählen …</button></div></div>
+ <div class="fcard"><h2>Als Text exportieren</h2><div class="nums">Alle Definitionen nach Fach sortiert als lesbare Textdatei (.md) – zum Ausdrucken oder Weitergeben.</div><div class="row"><button class="btn sm" data-act="export-md">Text speichern …</button></div></div>
+ ${API?`<div class="fcard"><h2>Datenordner</h2><div class="nums">Hier liegen deine Daten und eine automatische Sicherung vom letzten Start.</div><div class="row"><button class="btn sm" data-act="folder">Im Finder zeigen</button></div></div>`:""}
+ </div>`;
+ const I=S.imp;
+ if(I&&I.items.length){
+  const sel=I.items.filter(x=>x.sel).length;const nNew=I.items.filter(x=>x.status==="neu").length,nDiff=I.items.filter(x=>x.status==="anders").length,nSame=I.items.filter(x=>x.status==="gleich").length;
+  h+=`<div class="head" style="margin-top:34px;margin-bottom:4px"><div><h1 style="font-size:24px">Vorschau</h1><div class="sub">${nNew} neu · ${nDiff} mit abweichendem Wortlaut · ${nSame} schon vorhanden. Abweichende ersetzen die bestehende Fassung nur, wenn du sie anhakst.</div></div><div class="acts"><button class="btn" data-act="discard">Verwerfen</button><button class="btn pri" data-act="apply" ${sel?"":"disabled"}>${sel} übernehmen</button></div></div>`;
+  I.items.forEach((x,i)=>{
+   const tag=x.status==="neu"?`<span class="tag ok">Neu</span>`:x.status==="anders"?`<span class="tag warn">Ersetzt bestehende Fassung</span>`:`<span class="tag">Schon vorhanden</span>`;
+   h+=`<div class="irow"><input type="checkbox" data-isel="${i}" ${x.sel?"checked":""} ${x.status==="gleich"?"disabled":""} aria-label="übernehmen"><div><div class="it">${esc(x.begriff)}</div><div class="ctl"><span class="tag">${esc(FNAME[x.fach])}</span>${tag}${x.norm?`<span class="tag">${esc(x.norm)}</span>`:""}</div><p class="dtext" style="font-size:16px">${esc(x.definition)}</p>${x.status==="anders"?`<div class="note">Bisher: ${esc(S.defs.get(x.exId)?.definition)}</div>`:""}</div></div>`;
+  });
+  if(I.prog)h+=`<p class="note">Die Datei enthält auch einen Lernstand. Er wird für alle übernommenen Definitionen mit übernommen.</p>`;
+ }
+ m.innerHTML=h;
+}
+function applyImport(){
+ const I=S.imp;let n=0;
+ for(const x of I.items){if(!x.sel)continue;
+  const id=x.status==="anders"?x.exId:(x.id&&!S.defs.has(x.id)?x.id:newId(x.begriff));
+  const old=S.defs.get(id);
+  S.defs.set(id,{id,fach:x.fach,begriff:x.begriff,definition:x.definition,norm:x.norm,ergaenzungen:x.ergaenzungen,quelle:x.quelle,hinweis:x.hinweis,herkunft:x.herkunft,erstellt:old?.erstellt||Date.now(),geaendert:Date.now(),bearbeitet:true});S.del.delete(id);
+  if(I.prog&&x.id&&I.prog[x.id])S.prog[id]=I.prog[x.id];n++}
+ S.imp=null;save();render();toast(`${n} ${n===1?"Definition":"Definitionen"} übernommen`);
+}
+async function copyDef(id){const d=S.defs.get(id);try{await navigator.clipboard.writeText(`${d.begriff}${d.norm?` (${d.norm})`:""}\n${d.definition}`);toast("Kopiert")}catch{toast("Kopieren nicht möglich")}}
+
+/* ---------- Ereignisse ---------- */
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-tog],[data-go],[data-new],[data-edit],[data-del],[data-all],[data-clear],[data-close],[data-learn],[data-rate],[data-act],[data-isel],[data-copy]");
+ if(!t)return;const ds=t.dataset;
+ if(ds.tog){S.open.has(ds.tog)?S.open.delete(ds.tog):S.open.add(ds.tog);render()}
+ else if(ds.go){$("#q").value="";go(ds.go)}
+ else if(ds.new)editDialog(null,ds.new);
+ else if(ds.edit)editDialog(ds.edit);
+ else if(ds.del)delDialog(ds.del);
+ else if(ds.copy)copyDef(ds.copy);
+ else if(ds.all){const l=inFach(ds.all);const all=l.every(d=>S.open.has(d.id));l.forEach(d=>all?S.open.delete(d.id):S.open.add(d.id));render()}
+ else if(ds.clear){$("#q").value="";render()}
+ else if(ds.close)closeDialog();
+ else if(ds.learn){startLearn(ds.learn,ds.mode);$("#q").value="";render()}
+ else if(ds.rate)rate(ds.rate);
+ else if(ds.act){({export:exportJSON,"export-md":exportMD,import:pickImport,folder:()=>API&&API.showData(),discard:()=>{S.imp=null;render()},apply:applyImport})[ds.act]?.()}
+ else if(ds.isel!=null){S.imp.items[+ds.isel].sel=t.checked;const n=S.imp.items.filter(x=>x.sel).length;const b=document.querySelector('[data-act="apply"]');if(b){b.textContent=n+" übernehmen";b.disabled=!n}}
+});
+$("#scrim").addEventListener("mousedown",e=>{if(e.target.id==="scrim")closeDialog()});
+$("#q").addEventListener("input",()=>render());
+function focusSearch(){$("#q").focus();$("#q").select()}
+document.addEventListener("keydown",e=>{
+ const tag=(e.target.tagName||"").toLowerCase();const typing=tag==="input"||tag==="textarea"||tag==="select";
+ if(e.key==="Escape"){if($("#scrim").classList.contains("on"))return closeDialog();if($("#q").value){$("#q").value="";render()}return}
+ if(!API&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="f"){e.preventDefault();return focusSearch()}
+ if(e.key==="/"&&!typing){e.preventDefault();return focusSearch()}
+ const L=S.learn;if(!L||!route().startsWith("lernen-")||$("#scrim").classList.contains("on"))return;
+ if(!L.shown&&((e.key===" "&&!typing)||(e.key==="Enter"&&(e.metaKey||e.ctrlKey)))){e.preventDefault();L.shown=true;renderQuiz($("#main"));document.activeElement?.blur();return}
+ if(L.shown&&!typing&&["1","2","3"].includes(e.key))rate({1:"no",2:"mid",3:"yes"}[e.key]);
+});
+if(API)API.onMenu(a=>{
+ if(a==="new")editDialog(null,route());else if(a==="import")pickImport();else if(a==="export")exportJSON();else if(a==="export-md")exportMD();
+ else if(a==="search")focusSearch();else if(a==="learn"){$("#q").value="";go("lernen")}else if(a.startsWith("fach:")){$("#q").value="";go(a.slice(5))}
+});
+
+/* ---------- Offline & Installieren ---------- */
+if(TOUCH)$("#q").placeholder="Definition suchen …";
+if("serviceWorker" in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+(function(){
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+ let seen=false;try{seen=localStorage.getItem("def-install-hint")==="1"}catch{}
+ if(!ios||standalone||seen)return;
+ const b=document.createElement("div");b.className="ibanner";b.setAttribute("role","note");
+ b.innerHTML='<div><b>Als App auf den Home-Bildschirm</b>In Safari unten bzw. oben auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Danach funktioniert die App auch offline.</div><button aria-label="Hinweis schließen">×</button>';
+ b.querySelector("button").onclick=()=>{b.remove();document.body.classList.remove("hasbanner");try{localStorage.setItem("def-install-hint","1")}catch{}};
+ document.body.appendChild(b);document.body.classList.add("hasbanner");
+})();
+
+function showLoginBanner(){
+ document.querySelector(".ibanner")?.remove();
+ const b=document.createElement("div");b.className="ibanner";b.setAttribute("role","note");
+ b.innerHTML='<div><b>Anmeldung abgelaufen</b>Deine Definitionen sind weiter da. Neue Definitionen gibt es erst nach dem Anmelden (Code per E-Mail).<div style="margin-top:10px"><button class="lgo" style="font-size:15px;background:var(--bg);color:var(--ink);border-radius:9px;padding:8px 14px;min-height:0;margin:0">Jetzt anmelden</button></div></div><button class="lx" aria-label="Hinweis schließen">×</button>';
+ b.querySelector(".lgo").onclick=()=>{location.href="./?anmelden="+Date.now()};
+ b.querySelector(".lx").onclick=()=>{b.remove();document.body.classList.remove("hasbanner")};
+ document.body.appendChild(b);document.body.classList.add("hasbanner");
+}
+if(new URLSearchParams(location.search).has("anmelden"))history.replaceState(null,"",location.pathname);
+
+/* ---------- Start ---------- */
+if(API)document.documentElement.classList.add("app");
+render();
+loadData().then(render).catch(e=>{$("#main").innerHTML=`<div class="empty"><b>Laden fehlgeschlagen</b>${esc(e.message||e)}</div>`});
+}
+</script>
+</body>
+</html>
